@@ -1,0 +1,32 @@
+{
+  "name": "final-assessment-backend",
+  "version": "1.0.0",
+  "description": "run: ``` npx . ```# Final-Assessment-Back-end",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Theyrus/Final-Assessment-Back-end.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Theyrus/Final-Assessment-Back-end/issues"
+  },
+  "homepage": "https://github.com/Theyrus/Final-Assessment-Back-end#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.1.0",
+    "express": "^5.1.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.17.0",
+    "mongoose": "^8.16.2",
+    "pg": "^8.16.3",
+    "postgresql": "^0.0.1"
+  },
+  "devDependencies": {}
+}

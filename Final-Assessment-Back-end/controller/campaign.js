@@ -1,0 +1,202 @@
+const Joi = require('joi');
+require('dotenv').config();
+const{ Pool }= require('pg');
+const dotenv = require('dotenv');
+const { response } = require('express');
+
+dotenv.config();
+
+const pool = new Pool ({
+    user: process.env.PGUSER,
+    host: process.env.PGHOST,
+    database: process.env.PGDATABASE,
+    password: process.env.PGPASSWORD,
+    port: process.env.PGPORT,
+});
+
+
+
+async function createNewCampaign(req) {
+    try {
+        const { title, description, goalAmount, id, walletaddress, enddate } = req.body;
+       
+        if(!title || !description || !goalAmount || !walletaddress || !enddate ){
+            const err = new Error("Missing Vital details for campaign");
+            throw err; 
+        }
+            const res = await pool.query('INSERT INTO campaign(title, description, goalamount, currentamount, id, enddate, walletaddress) VALUES' + { title, description, goalAmount, currentAmount: 0, generatedid,  endDate, walletaddress});
+            res.json({
+            message: 'Campaign retrieved successfully',
+            succeeded: true,
+            data: campaign
+            })
+    } catch (error) {
+            const message = error?.message;
+            const statusCode = error?.statusCode || 500;
+            response.status(statusCode).json({
+            message,
+            succeeded: false,
+            data: null
+        });
+        }
+
+}
+async function getCampaignbyId(req, res) {
+    try {
+        const { campaignId } = req.params;
+
+        const campaign = await pool.query('SELECT * from campaign WHERE ' + 'id ==' + campaignId );
+
+        if (!campaign) {
+            const err = new Error('Campaign not found');
+            err.statusCode = 404;
+            throw err;
+        }
+
+        res.json({
+            message: 'Campaign retrieved successfully',
+            succeeded: true,
+            data: campaign
+        });
+    } catch (error) {
+        const message = error?.message;
+        const statusCode = error?.statusCode || 500;
+        response.status(statusCode).json({
+            message,
+            succeeded: false,
+            data: null
+        });
+    }
+}
+async function getCampaigns(req, res) {
+    try {
+        const campaigns = await pool.query('SELECT * FROM campaign')
+        if (!campaigns || campaigns.length === 0) {
+            return res.status(404).json({
+                message: 'No campaigns found',
+                succeeded: false,
+                data: []
+            });
+        }
+
+        res.json({
+            message: 'Campaigns retrieved successfully',
+            succeeded: true,
+            data: campaigns.rows
+        });
+    } catch (error) {
+        const message = error?.message;
+        const statusCode = error?.statusCode || 500;
+        response.status(statusCode).json({
+            message,
+            succeeded: false,
+            data: null
+        });
+    }
+}
+
+async function closeCampaign(req, res) {
+    try {
+        const { campaignId } = req.params;
+
+        const campaign = await pool.query('DELETE from campaign WHERE ' + 'id ==' + campaignId);
+        if (!campaign) {
+            const err = new Error('Campaign not found');
+            err.statusCode = 404;
+            throw err;
+        }
+        
+    } catch (error) {
+        const message = error?.message;
+        const statusCode = error?.statusCode || 500;
+        response.status(statusCode).json({
+            message,
+            succeeded: false,
+            data: null
+        });
+    }
+}
+async function updateCampaign(req, res) {
+    try {
+        const { campaignId } = req.params;
+        const { title, description, goalAmount,  enddate } = req.body;
+        
+        const campaign = await pool.query('UPDATE '+ campaignId + ' SET' + { title, description, goalAmount,  enddate });
+        if (!campaign) {
+            const err = new Error('Campaign not found');
+            err.statusCode = 404;
+            throw err;
+        }
+
+        res.json({
+            message: 'Campaign updated successfully',
+            succeeded: true,
+            data: campaign
+        });
+    }
+    catch (error) {
+        const message = error?.message;
+        const statusCode = error?.statusCode || 500;
+        response.status(statusCode).json({
+            message,
+            succeeded: false,
+            data: null
+        });
+    }
+}
+
+
+async function contributeToCampaign(req, res) {
+    try {
+        const { campaignId } = req.params;
+        const { amount } = req.body;
+
+        if (!req.user || !req.user.id) {
+            const err = new Error('User not authenticated');
+            err.statusCode = 401;
+            throw err;
+        }
+
+        if (!amount || amount <= 0) {
+            const err = new Error('Contribution amount must be greater than 0');
+            err.statusCode = 400;
+            throw err;
+        }
+
+        const campaign = await pool.query('UPDATE ' + campaignId + ' SET' + 'currentamount +=' + amount)
+        if (!campaign) {
+            const err = new Error('Campaign not found');
+            err.statusCode = 404;
+            throw err;
+        }
+
+        if (campaign.currentAmount + amount > campaign.goalAmount) {
+            const err = new Error('Contribution exceeds campaign goal amount');
+            err.statusCode = 400;
+            throw err;
+        }    
+
+        res.json({
+            message: 'Contribution added successfully',
+            succeeded: true,
+            data: campaign
+        });
+    } catch (error) {
+        const message = error?.message;
+        const statusCode = error?.statusCode || 500;
+        response.status(statusCode).json({
+            message,
+            succeeded: false,
+            data: null
+        });
+    }
+}
+
+module.exports = {
+    createNewCampaign,
+    getCampaignbyId,
+    getCampaigns,
+    closeCampaign,
+    updateCampaign,
+    contributeToCampaign,
+};

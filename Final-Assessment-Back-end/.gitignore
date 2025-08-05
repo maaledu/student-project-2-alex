@@ -1,0 +1,5 @@
+.node_modules {
+    /* Ignore all node_modules */
+    display: none;
+}
+.env
