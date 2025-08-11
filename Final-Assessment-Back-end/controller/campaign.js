@@ -16,38 +16,41 @@ const pool = new Pool ({
 
 
 
-async function createNewCampaign(req) {
+async function createNewCampaign(req, res) {
     try {
-        const { title, description, goalAmount, id, walletaddress, enddate } = req.body;
+        const { title, description, goalamount, id, walletaddress, enddate } = req.data;
        
-        if(!title || !description || !goalAmount || !walletaddress || !enddate ){
+        if(!title || !description || !goalamount || !walletaddress || !enddate ){
             const err = new Error("Missing Vital details for campaign");
             throw err; 
         }
-            const res = await pool.query('INSERT INTO campaign(title, description, goalamount, currentamount, id, enddate, walletaddress) VALUES' + { title, description, goalAmount, currentAmount: 0, generatedid,  endDate, walletaddress});
+            const result = await pool.query(
+                'INSERT INTO campaign(title, description, goalamount, currentamount, id, enddate, walletaddress) VALUES',
+                [title, description, goalamount, 0, id, enddate, walletaddress]
+            );
             res.json({
-            message: 'Campaign retrieved successfully',
-            succeeded: true,
-            data: campaign
-            })
+                message: 'Campaign created successfully',
+                succeeded: true,
+                data: result.rows
+            });
     } catch (error) {
-            const message = error?.message;
-            const statusCode = error?.statusCode || 500;
-            response.status(statusCode).json({
+        const message = error?.message;
+        const statusCode = error?.statusCode || 500;
+        return {
             message,
             succeeded: false,
-            data: null
-        });
-        }
-
+            data: null,
+            statusCode
+        };
+    }
 }
 async function getCampaignbyId(req, res) {
     try {
         const { campaignId } = req.params;
 
-        const campaign = await pool.query('SELECT * from campaign WHERE ' + 'id ==' + campaignId );
+        const result = await pool.query(`SELECT * from campaign WHERE id='${campaignId}'`);
 
-        if (!campaign) {
+        if (!result || result.rows.length === 0) {
             const err = new Error('Campaign not found');
             err.statusCode = 404;
             throw err;
@@ -56,12 +59,12 @@ async function getCampaignbyId(req, res) {
         res.json({
             message: 'Campaign retrieved successfully',
             succeeded: true,
-            data: campaign
+            data: result.rows
         });
     } catch (error) {
         const message = error?.message;
         const statusCode = error?.statusCode || 500;
-        response.status(statusCode).json({
+        res.status(statusCode).json({
             message,
             succeeded: false,
             data: null
@@ -99,7 +102,7 @@ async function closeCampaign(req, res) {
     try {
         const { campaignId } = req.params;
 
-        const campaign = await pool.query('DELETE from campaign WHERE ' + 'id ==' + campaignId);
+        const campaign = await pool.query('DELETE from campaign WHERE ','id ==' , campaignId);
         if (!campaign) {
             const err = new Error('Campaign not found');
             err.statusCode = 404;
@@ -121,7 +124,7 @@ async function updateCampaign(req, res) {
         const { campaignId } = req.params;
         const { title, description, goalAmount,  enddate } = req.body;
         
-        const campaign = await pool.query('UPDATE '+ campaignId + ' SET' + { title, description, goalAmount,  enddate });
+        const campaign = await pool.query('UPDATE ', campaignId , ' SET' , { title, description, goalAmount,  enddate });
         if (!campaign) {
             const err = new Error('Campaign not found');
             err.statusCode = 404;
@@ -163,7 +166,7 @@ async function contributeToCampaign(req, res) {
             throw err;
         }
 
-        const campaign = await pool.query('UPDATE ' + campaignId + ' SET' + 'currentamount +=' + amount)
+        const campaign = await pool.query('UPDATE ' , campaignId , ' SET' ,'currentamount +=' ,amount)
         if (!campaign) {
             const err = new Error('Campaign not found');
             err.statusCode = 404;

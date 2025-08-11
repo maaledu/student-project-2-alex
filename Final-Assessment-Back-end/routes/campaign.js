@@ -15,12 +15,12 @@ const campaignRoute = Router();
 
 campaignRoute
 
-    .post('/campaign', auth, createNewCampaign)
+    .post('/campaign',  createNewCampaign)
     .get('/campaignlist', getCampaigns)
     .get('/campaign/:campaignId', getCampaignbyId)
     .put('/campaign/:campaignId', auth, updateCampaign)
     .put('/campaign/:campaignId/close', auth, closeCampaign)
-    .put('/campaign/:campaignId/contribute', auth, contributeToCampaign)
+    .put('/campaign/:campaignId/contribute',  contributeToCampaign)
 
 
 module.exports = { campaignRoute };
