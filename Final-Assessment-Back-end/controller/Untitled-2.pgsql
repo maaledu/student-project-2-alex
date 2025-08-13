@@ -1,0 +1,3 @@
+SELECT * FROM campaign;
+--ALTER TABLE campaign
+--ALTER COLUMN id TYPE VARCHAR(255);

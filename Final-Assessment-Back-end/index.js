@@ -15,9 +15,10 @@ const PORT = process.env.PORT || 4500;
 const app = express();
 
 app.use(cors(corsoptions));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ extended: true }));
 app.use('/api/v1/users', userRoute);
 app.use('/api/v1/campaigns', campaignRoute);
-app.use(express.urlencoded({ extended: true }));
 
 
 

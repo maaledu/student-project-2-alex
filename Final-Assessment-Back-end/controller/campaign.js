@@ -18,31 +18,39 @@ const pool = new Pool ({
 
 async function createNewCampaign(req, res) {
     try {
-        const { title, description, goalamount, id, walletaddress, enddate } = req.data;
-       
-        if(!title || !description || !goalamount || !walletaddress || !enddate ){
-            const err = new Error("Missing Vital details for campaign");
-            throw err; 
-        }
-            const result = await pool.query(
-                'INSERT INTO campaign(title, description, goalamount, currentamount, id, enddate, walletaddress) VALUES',
-                [title, description, goalamount, 0, id, enddate, walletaddress]
-            );
-            res.json({
-                message: 'Campaign created successfully',
-                succeeded: true,
-                data: result.rows
+        const { title, description, goalamount, id, walletaddress, enddate } = req.body;
+
+        // Validate required fields
+        if (!title || !description || !goalamount || !id || !walletaddress || !enddate) {
+            return res.status(400).json({
+                message: "Missing vital details for campaign",
+                succeeded: false,
+                data: null
             });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO campaign
+             (title, description, goalamount, currentamount, id, enddate, walletaddress)
+             VALUES ($1, $2, $3, $4, $5, $6, $7)
+             RETURNING *`,
+            [title, description, Number(goalamount), 0, id, enddate, walletaddress]
+        );
+
+        res.json({
+            message: 'Campaign created successfully',
+            succeeded: true,
+            data: result.rows[0]
+        });
+
     } catch (error) {
-        const message = error?.message;
-        const statusCode = error?.statusCode || 500;
-        return {
-            message,
+        console.error(error);
+        res.status(error?.statusCode || 500).json({
+            message: error?.message || 'An error occurred while creating the campaign',
             succeeded: false,
-            data: null,
-            statusCode
-        };
-    }
+            data: null
+        });
+    }
 }
 async function getCampaignbyId(req, res) {
     try {
@@ -152,7 +160,7 @@ async function updateCampaign(req, res) {
 async function contributeToCampaign(req, res) {
     try {
         const { campaignId } = req.params;
-        const { amount } = req.body;
+        const { id, campaign_id, contributor_address, amount, contribution_date} = req.body;
 
         if (!req.user || !req.user.id) {
             const err = new Error('User not authenticated');
@@ -167,6 +175,11 @@ async function contributeToCampaign(req, res) {
         }
 
         const campaign = await pool.query('UPDATE ' , campaignId , ' SET' ,'currentamount +=' ,amount)
+        const contribution = await pool.query(
+            `INSERT INTO contributions (id, campaign_id, contributor_address, amount, contribution_date)
+             VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+            [id, campaign_id, contributor_address, amount, contribution_date]
+        );
         if (!campaign) {
             const err = new Error('Campaign not found');
             err.statusCode = 404;
@@ -182,7 +195,7 @@ async function contributeToCampaign(req, res) {
         res.json({
             message: 'Contribution added successfully',
             succeeded: true,
-            data: campaign
+            data: contribution.rows[0]
         });
     } catch (error) {
         const message = error?.message;
