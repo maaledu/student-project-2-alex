@@ -11,3 +11,24 @@
     border: 2px solid #7876fc;
     border-radius: 5px;
 }
+.contributions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    border: 2px solid #7876fc;
+    padding: 20px;
+}
+.contributiontxt {
+    font-size: 1.2em;
+    color: #7876fc;
+    margin-bottom: 10px;
+
+}
+.contribution {
+    background-color: #f0f0f0;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    width: 100%;
+}

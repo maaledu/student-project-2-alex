@@ -98,7 +98,7 @@ async function getCampaigns(req, res) {
     } catch (error) {
         const message = error?.message;
         const statusCode = error?.statusCode || 500;
-        response.status(statusCode).json({
+        res.status(statusCode).json({
             message,
             succeeded: false,
             data: null
@@ -110,12 +110,17 @@ async function closeCampaign(req, res) {
     try {
         const { campaignId } = req.params;
 
-        const campaign = await pool.query('DELETE from campaign WHERE ','id ==' , campaignId);
-        if (!campaign) {
+        const result = await pool.query('DELETE FROM campaign WHERE id = $1 RETURNING *', [campaignId]);
+        if (!result || result.rows.length === 0) {
             const err = new Error('Campaign not found');
             err.statusCode = 404;
             throw err;
         }
+        res.json({
+            message: 'Campaign closed successfully',
+            succeeded: true,
+            data: null
+        });
         
     } catch (error) {
         const message = error?.message;
@@ -162,35 +167,32 @@ async function contributeToCampaign(req, res) {
         const { campaignId } = req.params;
         const { id, campaign_id, contributor_address, amount, contribution_date} = req.body;
 
-        if (!req.user || !req.user.id) {
-            const err = new Error('User not authenticated');
-            err.statusCode = 401;
-            throw err;
-        }
-
         if (!amount || amount <= 0) {
             const err = new Error('Contribution amount must be greater than 0');
             err.statusCode = 400;
             throw err;
         }
 
-        const campaign = await pool.query('UPDATE ' , campaignId , ' SET' ,'currentamount +=' ,amount)
-        const contribution = await pool.query(
-            `INSERT INTO contributions (id, campaign_id, contributor_address, amount, contribution_date)
-             VALUES ($1, $2, $3, $4, $5) RETURNING *`,
-            [id, campaign_id, contributor_address, amount, contribution_date]
-        );
-        if (!campaign) {
+        const campaignResult = await pool.query('SELECT * FROM campaign WHERE id = $1', [campaignId]);
+        if (!campaignResult || campaignResult.rows.length === 0) {
             const err = new Error('Campaign not found');
             err.statusCode = 404;
             throw err;
         }
 
-        if (campaign.currentAmount + amount > campaign.goalAmount) {
-            const err = new Error('Contribution exceeds campaign goal amount');
-            err.statusCode = 400;
-            throw err;
-        }    
+        await pool.query(
+            'UPDATE campaign SET currentamount = currentamount + $1 WHERE id = $2',
+            [amount, campaignId]
+        );
+
+        const contribution = await pool.query(
+            `INSERT INTO contributions (id, campaign_id, contributor_address, amount, contribution_date)
+             VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+            [id, campaign_id, contributor_address, amount, contribution_date]
+        );
+        if (campaignResult.rows[0].currentamount >= campaignResult.rows[0].goalamount) {
+            await closeCampaign({ params: { campaignId } }, res);
+        }
 
         res.json({
             message: 'Contribution added successfully',
