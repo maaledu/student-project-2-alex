@@ -39,7 +39,12 @@ function donatetoCampaign(uint256 _campaignId, uint256 donationAmount) public pa
     CampaignData storage campaign = campaigns[_campaignId];
     require(block.timestamp < campaign.enddate, "Campaign has ended");
     require(donationAmount > 0, "Incorrect donation amount sent");
-    campaign.goalamount += donationAmount;
+    if (campaign.currentamount >= campaign.goalamount){
+        campaign.currentamount += donationAmount;
+        closeCampaign(_campaignId);
+    } else {
+        campaign.currentamount += donationAmount;
+    } 
     emit DonationReceived(_campaignId, msg.sender, donationAmount);
 }
 
