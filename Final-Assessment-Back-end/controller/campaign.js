@@ -208,6 +208,35 @@ async function contributeToCampaign(req, res) {
     }
 }
 
+async function viewContributions (req, res) {
+    try {
+        const { campaignId } = req.params;
+
+        const contributions = await pool.query('SELECT * FROM contributions WHERE campaign_id = $1', [campaignId]);
+        if (!contributions || contributions.rows.length === 0) {
+            return res.status(404).json({
+                message: 'No contributions found for this campaign',
+                succeeded: false,
+                data: []
+            });
+        }
+
+        res.json({
+            message: 'Contributions retrieved successfully',
+            succeeded: true,
+            data: contributions.rows
+        });
+    } catch (error) {
+        const message = error?.message;
+        const statusCode = error?.statusCode || 500;
+        response.status(statusCode).json({
+            message,
+            succeeded: false,
+            data: null
+        });
+    }
+}
+
 module.exports = {
     createNewCampaign,
     getCampaignbyId,
@@ -215,4 +244,5 @@ module.exports = {
     closeCampaign,
     updateCampaign,
     contributeToCampaign,
+    viewContributions,
 };
