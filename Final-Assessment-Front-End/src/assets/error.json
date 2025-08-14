@@ -1,0 +1,50 @@
+[
+    {
+        "id": "missingitem",
+        "text": "Please fill in all fields before submitting" 
+    },
+    {
+        "id": "passwordmismatch",
+        "text": "The passwords you entered do not match. Please try again."
+    },
+    {
+        "id": "invalidemail",
+        "text": "The email address you entered is invalid. Please enter a valid email address."
+    },
+    {
+        "id": "invalidpassword",
+        "text": "The password you entered is invalid. Please enter a valid password."
+    },
+    {
+        "id": "invalidusername",
+        "text": "The username you entered is invalid. Please enter a valid username."
+    },
+    {
+        "id": "invalidamount",
+        "text": "The amount you entered is invalid. Please enter a valid amount."
+    },
+    {
+        "id": "invalidaddress",
+        "text": "The address you entered is invalid. Please enter a valid address."
+    },
+    {
+        "id": "transactionfailed",
+        "text": "The transaction failed. Please try again later."
+    },
+    {
+        "id": "transactionsuccess",
+        "text": "The transaction was successful!"
+    },
+    {
+        "id": "passwordlength",
+        "text": "The password must be at least 8 characters long."
+    },
+    {
+        "id": "closingwarning",
+        "text": "Are you sure you want to close this campaign? This action cannot be undone."
+    },
+    {
+        "id": "contributionerror",
+        "text": "There was an error processing your contribution. Please try again later."
+    }
+]

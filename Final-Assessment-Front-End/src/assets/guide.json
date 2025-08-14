@@ -1,0 +1,38 @@
+[
+    {
+        "id": "/",
+        "text": "Hello! I am the guide for this application. Any part of the application that you want to know about, I can tell you! This is the home page, it serves as an introduction to the application and provides a starting point for you to create your account, or view currently running campaigns!"
+    },
+    {
+        "id": "/campaign",
+        "text": "This is a campaign page! Here another user has created a campaign to raise funds for their cause. You can view the details of the campaign, see how much has been raised, and contribute to it if you wish."
+    },
+    {
+        "id": "/Campaignlist",
+        "text": "This is a list of all the campaigns that are currently running. You can view the details of each campaign, and contribute to them if you wish. You can also create your own campaign from here by clicking the 'Start a new Campaign' button."
+    },
+    {
+        "id": "/createnewCampaign",
+        "text": "On this page, you can create your very own campaign! Fill in the form and the details will be sent to both a server to store details and to the smart contract on the blockchain. The smart contract will store donations while the backend server will store other details like the description. This is to ensure that there isnt too much information being stored on the blockchain, as it is expensive to do so."
+    },
+    {
+        "id": "/User/:id/mycampaignlist/:id/MyCampaign",
+        "text": "Here you can edit any details of your campaign. This will not change anything stored on the blockchain, however will change the presentation of your campaign to other users. "
+    },
+    {
+        "id": "/contribute",
+        "text": "Here your contribution to a campaign will be processed. You can choose how much you want to contribute, and the transaction will be sent to the blockchain. This will update the amount raised for the campaign."
+    },
+    {
+        "id": "/User",
+        "text": "this is the profile page! Here you can view and edit your profile information."
+    },
+    {
+        "id": "/User/:id/mycampaignlist",
+        "text": "This is a list of your campaigns! Here you can view the progress of all the campaigns you have created, and edit them if you wish."
+    },
+    {
+        "id": "/settings",
+        "text": "this is the settings page! Here you can change your account settings."
+    }
+]

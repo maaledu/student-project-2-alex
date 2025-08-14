@@ -1,0 +1,115 @@
+[
+    {
+        "id": 1,
+        "owner": "0x1234567890abcdef1234567890abcdef12345678",
+        "name": "Save the Forests",
+        "mini": "A campaign to protect endangered forests around the world.",
+        "description": "Join us in our mission to save the world's forests. Your contributions will help fund reforestation projects and protect wildlife habitats.",
+        "goal": 50000,
+        "currentAmount": 12000,
+        "deadline": "2024-12-31",
+        "contributions": [
+            {
+                "userId": 1,
+                "name": "Alice",
+                "amount": 0.5
+            },
+            {
+                "userId": 2,
+                "name": "Bob",
+                "amount": 1.0
+            },
+            {
+                "userId": 3,
+                "name": "Charlie",
+                "amount": 0.3
+            },
+            {
+                "userId": 4,
+                "name": "David",
+                "amount": 1.5
+            },
+            {
+                "userId": 5,
+                "name": "Mohammed",
+                "amount": 0.7
+            }
+        ]
+        
+        
+    },
+    {
+        "id": 2,
+        "owner": "0xabcdef1234567890abcdef1234567890abcdef12",
+        "name": "Clean Oceans",
+        "mini": "An initiative to clean up plastic waste from our oceans.",
+        "description": "Help us tackle the plastic pollution crisis in our oceans. Your donations will support beach clean-ups and ocean conservation projects.",
+        "goal": 75000,
+        "currentAmount": 30000,
+        "deadline": "2025-06-30",
+        "contributions": [
+            {
+                "userId": 1,
+                "name": "Alice",
+                "amount": 0.2
+            },
+            {
+                "userId": 2,
+                "name": "Bob",
+                "amount": 0.8
+            },
+            {
+                "userId": 3,
+                "name": "Charlie",
+                "amount": 0.4
+            },
+            {
+                "userId": 4,
+                "name": "David",
+                "amount": 0.6
+            },
+            {
+                "userId": 5,
+                "name": "Mohammed",
+                "amount": 0.9
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "owner": "0x7890abcdef1234567890abcdef1234567890abcd",
+        "name": "Wildlife Conservation",
+        "mini": "Support wildlife conservation efforts in Africa.",
+        "description": "Contribute to the protection of endangered species in Africa. Your support will help fund anti-poaching patrols and wildlife reserves.",
+        "goal": 100000,
+        "currentAmount": 45000,
+        "deadline": "2025-03-15",
+        "contributions": [
+            {
+                "userId": 1,
+                "name": "Alice",
+                "amount": 0.3
+            },
+            {
+                "userId": 2,
+                "name": "Bob",
+                "amount": 0.5
+            },
+            {
+                "userId": 3,
+                "name": "Charlie",
+                "amount": 0.7
+            },
+            {
+                "userId": 4,
+                "name": "David",
+                "amount": 1.0
+            },
+            {
+                "userId": 5,
+                "name": "Mohammed",
+                "amount": 1.2
+            }
+        ]
+    }
+]

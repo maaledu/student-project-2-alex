@@ -1,0 +1,38 @@
+.navbar {
+    background-color: #b6b5ff;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+   
+}
+.nav-list {
+    list-style-type: none;
+    margin: 0;
+    padding-top: 7px;
+    color: rgb(0, 64, 255);
+    font-size: 0.8rem;
+     display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+}
+.navbtn {
+    background-color: #7876fc;
+    color: white;
+    text-decoration: none;
+    padding: 7px 10px;
+    border: 2px solid white;
+    border-radius: 5px;
+    display: block;
+    padding-top: 7px;
+    transition: background-color 0.3s ease;
+}
+.navbtn:hover {
+     background-color: white;
+    color: #7876fc;
+    text-decoration: underline;
+    border: 2px solid #7876fc;
+
+}   

@@ -1,0 +1,23 @@
+.container {
+     background-color: #b6b5ff;
+    font-family: Arial, sans-serif;
+    max-width: 1200px;
+    max-height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 5px solid #ccc;
+}
+.menucontainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+.buttoncontainer {
+    display: flex;
+    flex-direction: row;
+    gap: 10vw;
+}
