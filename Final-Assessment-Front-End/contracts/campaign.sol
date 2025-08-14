@@ -62,29 +62,6 @@ function closeCampaign(uint256 _campaignId) public returns (string memory closed
     return closednote;
 }
 
-function getCampaignDetails(uint256 _campaignId) public view returns (
-    address campaignOwner,
-    string memory campaignName,
-    uint256 campaignTargetAmount,
-    uint256 campaignDeadline,
-    uint256 campaignTotalRaised
-) {
-    CampaignData storage campaign = campaigns[_campaignId];
-    require(campaign.owner != address(0), "Campaign does not exist");
-    return (
-        campaign.owner,
-        campaign.title,
-        campaign.goalamount,
-        campaign.enddate,
-        campaign.currentamount
-    );
-}
-function getCampaignCount() public view returns (uint256) {
-    return campaignCount;
-}
-function getCampaignById(uint256 _campaignId) public view returns (CampaignData memory) {
-    return campaigns[_campaignId];
-}
 event CampaignCreated(
     uint256 campaignId,
     address indexed owner,
